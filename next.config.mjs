@@ -1,12 +1,13 @@
-const isGitHubPages = process.env.GITHUB_PAGES === 'true'
 
-const basePath = isGitHubPages ? '/harsh' : ''
+const isGithubPages = process.env.GITHUB_PAGES === 'true'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
   trailingSlash: true,
-  basePath,
+
+  basePath: isGithubPages ? '/harsh' : '',
+
   images: {
     unoptimized: true,
   },
