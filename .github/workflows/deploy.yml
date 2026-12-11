@@ -3,7 +3,8 @@ name: Deploy Portfolio to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -26,7 +27,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      # Install pnpm BEFORE enabling its cache in setup-node
       - name: Install pnpm
         uses: pnpm/action-setup@v4
         with:
@@ -39,17 +39,16 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      - name: Verify pnpm
-        run: pnpm --version
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Build Next.js
         run: pnpm build
 
-      - name: Prepare GitHub Pages
-        run: touch out/.nojekyll
+      - name: Verify output
+        run: |
+          test -f out/index.html
+          touch out/.nojekyll
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
