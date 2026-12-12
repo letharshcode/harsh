@@ -48,13 +48,18 @@ jobs:
           pnpm exec next typegen
           pnpm exec tsc --noEmit
 
+      - name: Remove stale export
+        run: rm -rf out
+
       - name: Build portfolio
         run: pnpm build
 
-      - name: Verify static export
+      - name: Verify static export and paths
         run: |
           test -f out/index.html
           test -f out/projects/jee-tracker/index.html
+          grep -q 'href="/harsh/_next/' out/index.html
+          grep -q 'src="/harsh/_next/' out/index.html
           touch out/.nojekyll
 
       - name: Upload Pages artifact
