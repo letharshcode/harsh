@@ -12,6 +12,7 @@ export const canHover = () => window.matchMedia('(hover: hover) and (pointer: fi
 export function scrollToId(id: string) {
   const el = document.getElementById(id)
   if (!el) return
+  gsap.killTweensOf(window)
   if (prefersReduced()) {
     window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY)
     return

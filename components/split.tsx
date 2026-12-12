@@ -7,18 +7,22 @@ type Props = {
   hero?: boolean
   by?: 'char' | 'word'
   stagger?: number
+  delay?: number
+  id?: string
 }
 
 // Renders deterministic markup (no client-side splitting), so there is nothing to mismatch on hydration.
-export function Split({ text, as: Tag = 'span', className, hero, by = 'char', stagger }: Props) {
+export function Split({ text, as: Tag = 'span', className, hero, by = 'char', stagger, delay, id }: Props) {
   const words = text.split(' ')
   return (
     <Tag
+      id={id}
       className={className}
       aria-label={text}
       data-split=""
       data-hero={hero ? '' : undefined}
       data-stagger={stagger}
+      data-delay={delay}
     >
       {words.map((word, i) => (
         <span key={i} aria-hidden="true">

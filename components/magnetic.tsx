@@ -10,12 +10,12 @@ export function Magnetic({ children, strength = 0.35, className = '' }: { childr
   useEffect(() => {
     const el = ref.current
     if (!el || !canHover() || prefersReduced()) return
-    const x = gsap.quickTo(el, 'x', { duration: 0.9, ease: 'elastic.out(1, 0.45)' })
-    const y = gsap.quickTo(el, 'y', { duration: 0.9, ease: 'elastic.out(1, 0.45)' })
+    const x = gsap.quickTo(el, 'x', { duration: 0.55, ease: 'power3.out' })
+    const y = gsap.quickTo(el, 'y', { duration: 0.55, ease: 'power3.out' })
     const move = (e: PointerEvent) => {
       const b = el.getBoundingClientRect()
-      x((e.clientX - (b.left + b.width / 2)) * strength)
-      y((e.clientY - (b.top + b.height / 2)) * strength)
+      x((e.clientX - (b.left + b.width / 2)) * strength * 0.55)
+      y((e.clientY - (b.top + b.height / 2)) * strength * 0.55)
     }
     const leave = () => {
       x(0)
@@ -26,6 +26,8 @@ export function Magnetic({ children, strength = 0.35, className = '' }: { childr
     return () => {
       el.removeEventListener('pointermove', move)
       el.removeEventListener('pointerleave', leave)
+      x.tween.kill()
+      y.tween.kill()
       gsap.set(el, { clearProps: 'transform' })
     }
   }, [strength])

@@ -36,7 +36,7 @@ export function Marquee({ items, className = '' }: { items: string[]; className?
   )
 
   return (
-    <div className={`overflow-hidden border-y border-border py-6 ${className}`}>
+    <div className={`overflow-hidden border-y border-white/10 py-5 md:py-7 ${className}`}>
       <div ref={track} className="flex w-max whitespace-nowrap">
         {row('a')}
         {row('b')}
