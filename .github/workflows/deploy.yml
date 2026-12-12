@@ -43,26 +43,27 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: TypeScript validation
+      - name: Generate types and validate
         run: |
           pnpm exec next typegen
           pnpm exec tsc --noEmit
 
-      - name: Remove stale export
+      - name: Clean previous export
         run: rm -rf out
 
-      - name: Build portfolio
+      - name: Build
         run: pnpm build
 
-      - name: Verify static export and paths
+      - name: Verify exported pages and asset paths
         run: |
           test -f out/index.html
           test -f out/projects/jee-tracker/index.html
           grep -q 'href="/harsh/_next/' out/index.html
           grep -q 'src="/harsh/_next/' out/index.html
+          grep -q 'href="/harsh/_next/' out/projects/jee-tracker/index.html
           touch out/.nojekyll
 
-      - name: Upload Pages artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
           path: ./out
@@ -76,6 +77,6 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
