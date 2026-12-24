@@ -1,0 +1,9 @@
+
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "harsh-portfolio",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./out"
+  }
+}
