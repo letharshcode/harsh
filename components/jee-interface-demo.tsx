@@ -36,10 +36,10 @@ type ModuleId = (typeof modules)[number]['id']
 
 function Surface({ title, meta, children, className = '' }: { title: string; meta?: string; children: ReactNode; className?: string }) {
   return (
-    <section className={`jee-demo-surface min-w-0 border border-white/[0.08] bg-white/[0.02] p-4 md:p-5 ${className}`}>
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-white/[0.07] pb-3">
+    <section className={`min-w-0 border border-border bg-bg p-4 md:p-5 ${className}`}>
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-3">
         <h4 className="text-sm font-medium text-text">{title}</h4>
-        {meta && <span className="mono-label text-dim">{meta}</span>}
+        {meta && <span className="mono-meta text-dim">{meta}</span>}
       </div>
       {children}
     </section>
@@ -62,7 +62,7 @@ function Screen({ module }: { module: ModuleId }) {
         <Surface title="Study clock" meta="ILLUSTRATIVE PAUSED STATE" className="flex min-h-64 flex-col justify-between">
           <div className="py-4 text-center">
             <p className="mono-label text-silver">Focus session</p>
-            <p className="jee-timer chrome-text mt-4 tabular-nums text-4xl font-medium tracking-tight sm:text-5xl">00:00:00</p>
+            <p className="jee-timer mt-4 font-mono tabular-nums text-4xl font-medium tracking-tight text-text sm:text-5xl">00:00:00</p>
             <p className="mt-3 text-xs text-muted">Preview state · no account data</p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-4">
@@ -193,12 +193,12 @@ function Screen({ module }: { module: ModuleId }) {
     return (
       <div className="grid gap-4 lg:grid-cols-[1.35fr_.65fr]">
         <Surface title="Study & practice" meta="RECENT 14 DAYS">
-          <div className="flex h-36 items-end gap-2 border-b border-l border-white/15 px-3 pb-3 pt-5 sm:gap-3" aria-hidden="true">
-            {[28, 45, 37, 63, 50, 77, 46, 58, 34, 69, 48, 82, 57, 72].map((height, index) => (
-              <span key={index} className="jee-demo__bar min-w-1 flex-1 opacity-65" style={{ height: `${height}%` }} />
-            ))}
+          <div className="flex h-36 flex-col items-center justify-center gap-2 border border-dashed border-border bg-bg2 px-4 text-center">
+            <span className="mono-meta text-silver">No records connected</span>
+            <span className="text-xs text-dim">
+              Chart populates from logged study and practice entries in the app.
+            </span>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-dim">Illustrative chart treatment · values are not personal statistics.</p>
         </Surface>
         <Surface title="Subject breakdown" meta="BY SUBJECT">
           <EmptyTrack label="Physics" />
@@ -218,12 +218,12 @@ function Screen({ module }: { module: ModuleId }) {
           <EmptyTrack label="Sleep goal" />
         </Surface>
         <Surface title="Sleep history" meta="RECENT 14 DAYS">
-          <div className="flex h-32 items-end gap-2 border-b border-l border-white/15 px-3 pb-3 pt-5 sm:gap-3" aria-hidden="true">
-            {[34, 54, 62, 42, 72, 48, 66, 38, 58, 74, 50, 63, 43, 69].map((height, index) => (
-              <span key={index} className="min-w-1 flex-1 bg-white/30" style={{ height: `${height}%` }} />
-            ))}
+          <div className="flex h-32 flex-col items-center justify-center gap-2 border border-dashed border-border bg-bg2 px-4 text-center">
+            <span className="mono-meta text-silver">No sleep records connected</span>
+            <span className="text-xs text-dim">
+              Daily entries appear here inside the live tracker.
+            </span>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-dim">Illustrative chart treatment · values are not personal statistics.</p>
         </Surface>
       </div>
     )
@@ -233,14 +233,14 @@ function Screen({ module }: { module: ModuleId }) {
     return (
       <div className="grid gap-4 lg:grid-cols-[1fr_.7fr]">
         <Surface title="AI Insights" meta="WEEKLY REPORT">
-          <div className="border-l border-white/30 py-2 pl-4">
+          <div className="border-l border-line-strong py-2 pl-4">
             <p className="text-sm leading-relaxed text-silver">Report sections in the source include a weekly change, streak, test trend, weak chapters, mistake patterns, and a seven-day plan.</p>
           </div>
           <p className="mt-4 text-xs leading-relaxed text-dim">Gemini API setup is required. This preview contains no generated report or student data.</p>
         </Surface>
-        <Surface title="Harsh AI" meta="STUDY MENTOR">
+        <Surface title="Myno AI" meta="STUDY MENTOR">
           <p className="text-sm leading-relaxed text-silver/85">A separate question-and-answer interface is present in the source.</p>
-          <div className="mt-5 border border-white/[0.08] bg-black/30 px-3 py-3 text-xs text-dim">Gemini setup required</div>
+          <div className="mt-5 border border-border bg-bg2 px-3 py-3 text-xs text-dim">Gemini setup required</div>
         </Surface>
       </div>
     )
@@ -341,36 +341,36 @@ export function JeeInterfaceDemo() {
   }
 
   return (
-    <section aria-labelledby="interface-demo-title" className="case-demo py-12 md:py-20">
+    <section aria-labelledby="interface-demo-title" className="case-demo mt-12 border-t border-border pt-12 md:mt-16 md:pt-16">
       <div className="mb-7 grid gap-5 md:grid-cols-12 md:items-end md:gap-8">
         <div className="md:col-span-7">
           <p data-label className="mono-label text-silver">Interface / source-based reconstruction</p>
           <Split as="h2" by="word" id="interface-demo-title" text="Inside the tracker" className="display mt-3 block text-3xl text-text md:text-5xl" />
         </div>
         <p data-blur-in className="max-w-lg text-sm leading-relaxed text-muted md:col-span-4 md:col-start-9">
-          Select any module to explore a responsive reconstruction of the tracker’s 12 views. Illustrative charts are labeled; no account or personal tracker data is connected.
+          Select any module to explore a responsive reconstruction of the tracker’s 12 views. Empty-state placeholders are used; no account or personal tracker data is connected.
         </p>
       </div>
 
-      <div className="jee-demo chrome-panel overflow-hidden">
-        <div className="flex min-h-12 items-center justify-between gap-4 border-b border-white/[0.08] bg-white/[0.02] px-4 py-3 md:px-5">
+      <div className="jee-demo panel overflow-hidden">
+        <div className="flex min-h-12 items-center justify-between gap-4 border-b border-border bg-bg2 px-4 py-3 md:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex gap-1.5" aria-hidden="true">
-              <i className="size-2 rounded-full bg-white/25" />
-              <i className="size-2 rounded-full bg-white/15" />
-              <i className="size-2 rounded-full bg-white/10" />
+              <i className="size-2 rounded-full border border-line-strong bg-surface" />
+              <i className="size-2 rounded-full border border-line-strong bg-surface" />
+              <i className="size-2 rounded-full border border-line-strong bg-surface" />
             </span>
-            <span className="mono-label truncate text-silver">JEE 2027 / Study Tracker</span>
+            <span className="mono-meta truncate text-silver">JEE 2027 / Study Tracker</span>
           </div>
-          <span className="mono-label shrink-0 text-muted">Illustrative preview</span>
+          <span className="mono-meta shrink-0 text-muted">Illustrative preview</span>
         </div>
 
-        <div className="md:grid md:min-h-[31rem] md:grid-cols-[12rem_minmax(0,1fr)]">
+        <div className="md:grid md:min-h-[30rem] md:grid-cols-[12rem_minmax(0,1fr)]">
           <div
             role="tablist"
             aria-label="JEE Tracker modules"
             aria-orientation={verticalTabs ? 'vertical' : 'horizontal'}
-            className="jee-demo__tablist flex gap-1 overflow-x-auto border-b border-white/[0.08] p-2 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:p-3"
+            className="jee-demo__tablist flex gap-1 overflow-x-auto border-b border-border bg-bg2 p-2 md:flex-col md:overflow-y-auto md:border-b-0 md:border-r md:p-3"
           >
             {modules.map(({ id, label, Icon }, index) => (
               <button
@@ -384,10 +384,10 @@ export function JeeInterfaceDemo() {
                 tabIndex={current === index ? 0 : -1}
                 onClick={() => setActive(id)}
                 onKeyDown={onTabKey}
-                className={`flex min-h-10 shrink-0 items-center gap-2.5 px-3 text-left text-xs transition-colors md:w-full ${
+                className={`flex min-h-10 shrink-0 items-center gap-2.5 px-3 text-left font-mono text-[11px] transition-colors md:w-full ${
                   active === id
-                    ? 'border border-white/15 bg-white/[0.08] text-text shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
-                    : 'border border-transparent text-muted hover:bg-white/[0.03] hover:text-silver'
+                    ? 'border border-line-strong bg-surface text-text'
+                    : 'border border-transparent text-muted hover:bg-surface/60 hover:text-silver'
                 }`}
               >
                 <Icon className="size-3.5 shrink-0" aria-hidden="true" />
@@ -396,13 +396,13 @@ export function JeeInterfaceDemo() {
             ))}
           </div>
 
-          <div className="min-w-0 p-3 sm:p-5 md:p-6 lg:p-8">
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-white/[0.08] pb-4">
+          <div className="min-w-0 bg-bg2 p-3 sm:p-5 md:p-6 lg:p-8">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
               <div>
-                <p className="mono-label text-dim">JEE workspace</p>
+                <p className="mono-meta text-dim">JEE workspace</p>
                 <h3 className="mt-1 text-xl font-medium text-text">{modules[current].label}</h3>
               </div>
-              <span className="mono-label text-dim">NO LIVE USER DATA</span>
+              <span className="mono-meta text-dim">NO LIVE USER DATA</span>
             </div>
             <div
               key={active}

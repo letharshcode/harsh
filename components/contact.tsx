@@ -1,18 +1,30 @@
-import { ArrowUpRight, Mail } from 'lucide-react'
+'use client'
+
+import { useState } from 'react'
+import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react'
 import { Split } from '@/components/split'
-import { Magnetic } from '@/components/magnetic'
+import { sections } from '@/lib/config'
 import { profile } from '@/lib/data'
 
 const links = [
-  { label: 'Email', href: `mailto:${profile.email}`, text: profile.email, icon: 'mail' },
-  { label: 'Instagram', href: profile.instagram, text: profile.instagramHandle, icon: 'instagram' },
-  { label: 'GitHub', href: profile.github, text: 'letharshcode', icon: 'github' },
+  { code: '01', label: 'Email', href: `mailto:${profile.email}`, text: profile.email, icon: 'mail', meta: 'Direct' },
+  { code: '02', label: 'GitHub', href: profile.github, text: `github.com/${profile.handle}`, icon: 'github', meta: 'Source' },
+  { code: '03', label: 'Instagram', href: profile.instagram, text: profile.instagramHandle, icon: 'instagram', meta: 'Social' },
 ]
 
 function ContactIcon({ name }: { name: string }) {
   if (name === 'instagram') {
     return (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="size-4"
+        aria-hidden="true"
+      >
         <rect x="3" y="3" width="18" height="18" rx="5" />
         <circle cx="12" cy="12" r="4" />
         <circle cx="18" cy="6" r="0.8" fill="currentColor" stroke="none" />
@@ -32,61 +44,136 @@ function ContactIcon({ name }: { name: string }) {
 }
 
 export function Contact() {
+  const [copied, setCopied] = useState(false)
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2200)
+    } catch {
+      window.location.href = `mailto:${profile.email}`
+    }
+  }
+
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="section-pad-top page-gutter bg-bg2 pb-8">
-      <p data-label className="mono-label text-muted">05 / Contact</p>
-      <h2 id="contact-heading" className="display mt-8 text-[clamp(2.8rem,10vw,11rem)] text-text">
-        <Split text="Let's" className="block" />
-        <Split text="talk" className="block text-right" />
-      </h2>
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="section-pad-top section-divider scroll-mt-16 bg-bg2 pb-10"
+    >
+      <div className="page-shell">
+        {/* Monumental editorial closing statement */}
+        <p data-label className="mono-meta text-muted">04 / Contact — Open channel</p>
+        <h2
+          id="contact-heading"
+          aria-label="Have something interesting in mind?"
+          className="display mt-6 text-[clamp(2.5rem,7.2vw,6.8rem)] font-semibold leading-[0.94] tracking-[-0.05em] text-text"
+        >
+          <span aria-hidden="true" className="block">
+            <Split by="word" text="Have something" className="block" stagger={0.04} />
+          </span>
+          <span aria-hidden="true" className="mt-1 block md:pl-[8vw]">
+            <Split
+              by="word"
+              text="interesting in mind?"
+              className="block"
+              stagger={0.04}
+              delay={0.06}
+            />
+          </span>
+        </h2>
 
-      <div data-reveal-stagger className="mt-14 grid gap-3 md:mt-20 md:grid-cols-3 md:gap-4">
-        {links.map((link) => (
-          <div key={link.label} data-reveal-item>
-            <Magnetic className="w-full">
-              <a
-                href={link.href}
-                target={link.href.startsWith('mailto') ? undefined : '_blank'}
-                rel={link.href.startsWith('mailto') ? undefined : 'noreferrer'}
-                aria-label={`${link.label}: ${link.text}`}
-                className="chrome-panel group flex min-h-40 w-full flex-col justify-between gap-6 px-5 py-5 transition-colors duration-300 hover:border-white/30 md:px-6 md:py-6"
-              >
-                <span className="flex items-center justify-between">
-                  <span className="grid size-10 place-items-center rounded-full border border-white/[0.12] bg-white/[0.02] text-muted transition-all duration-300 group-hover:border-white/40 group-hover:bg-white/[0.08] group-hover:text-text">
-                    <ContactIcon name={link.icon} />
-                  </span>
-                  <ArrowUpRight className="size-4 text-dim transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-text" aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="mono-label block text-dim">{link.label}</span>
-                  <span className="mt-2 block break-all text-base text-text md:text-lg">{link.text}</span>
-                </span>
+        {/* Asymmetric CTA + invert-sweep directory */}
+        <div className="mt-14 grid gap-12 border-t border-border pt-10 lg:mt-20 lg:grid-cols-12 lg:gap-12">
+          <div data-fade className="flex flex-col justify-between gap-8 lg:col-span-5">
+            <p className="max-w-sm text-base leading-relaxed text-muted">
+              Always happy to talk about software, mathematics, AI, or small systems worth exploring. Based in {profile.location}.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href={`mailto:${profile.email}`} className="btn-primary">
+                <Mail className="size-3.5" aria-hidden="true" />
+                <span>Send email</span>
               </a>
-            </Magnetic>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="btn-secondary"
+                aria-label="Copy email address"
+              >
+                {copied ? (
+                  <Check className="size-3.5" aria-hidden="true" />
+                ) : (
+                  <Copy className="size-3.5" aria-hidden="true" />
+                )}
+                <span>{copied ? 'Copied' : 'Copy address'}</span>
+              </button>
+            </div>
           </div>
-        ))}
-      </div>
 
-      <footer className="mt-24 flex flex-wrap items-center justify-between gap-6 border-t border-white/[0.08] pt-6 md:mt-32">
-        <span className="mono-label text-dim">&copy; 2026 Shriharsh Akka</span>
-        <div className="flex items-center gap-3">
-          {links.map(({ label, href, text, icon }) => (
-            <a
-              key={label}
-              href={href}
-              target={href.startsWith('mailto') ? undefined : '_blank'}
-              rel={href.startsWith('mailto') ? undefined : 'noreferrer'}
-              aria-label={`${label}: ${text}`}
-              className="grid size-10 place-items-center rounded-full border border-white/[0.1] bg-white/[0.015] text-muted transition-colors hover:border-white/35 hover:text-text focus-visible:text-text"
-            >
-              <ContactIcon name={icon} />
-            </a>
-          ))}
+          <ul data-reveal-stagger className="divide-y divide-border border-y border-border lg:col-span-7">
+            {links.map((link) => (
+              <li key={link.label} data-reveal-item>
+                <a
+                  href={link.href}
+                  target={link.href.startsWith('mailto') ? undefined : '_blank'}
+                  rel={link.href.startsWith('mailto') ? undefined : 'noreferrer'}
+                  className="row-fill group grid items-center gap-3 px-3 py-6 sm:grid-cols-[8.5rem_1fr_auto] sm:px-5"
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="mono-meta row-invert-muted text-dim">{link.code}</span>
+                    <ContactIcon name={link.icon} />
+                    <span className="mono-meta">{link.label}</span>
+                  </span>
+                  <span className="break-all text-base font-medium sm:text-lg">
+                    {link.text}
+                  </span>
+                  <span className="flex items-center gap-3">
+                    <span className="mono-meta row-invert-muted hidden text-dim md:inline">
+                      {link.meta}
+                    </span>
+                    <ArrowUpRight
+                      className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <a href="#top" data-cursor="link" className="mono-label link-u text-muted hover:text-text">
-          Back to top
-        </a>
-      </footer>
+
+        {/* Architectural footer */}
+        <footer className="mt-20 flex flex-col justify-between gap-6 border-t border-border pt-8 sm:mt-24 sm:flex-row sm:items-center">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex size-6 items-center justify-center border border-line-strong bg-surface font-mono text-[10px] font-medium text-text">
+              {profile.initials}
+            </span>
+            <span className="mono-meta text-silver">&copy; 2027 {profile.name}</span>
+            <span className="hidden text-border sm:inline">/</span>
+            <span className="mono-meta text-dim">{profile.location}</span>
+          </div>
+
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {sections.slice(0, 4).map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                className="mono-meta text-dim transition-colors hover:text-text"
+              >
+                {s.label}
+              </a>
+            ))}
+          </nav>
+
+          <a
+            href="#index"
+            className="mono-meta link-u self-start text-muted transition-colors hover:text-text sm:self-auto"
+          >
+            Back to top ↑
+          </a>
+        </footer>
+      </div>
     </section>
   )
 }

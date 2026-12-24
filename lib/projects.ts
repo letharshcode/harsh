@@ -77,14 +77,14 @@ export const projects: Project[] = [
         title: 'AI tools',
         features: [
           { title: 'AI Insights', detail: 'Generate a weekly preparation analysis and plan from tracker data.', note: 'Gemini API setup is required.' },
-          { title: 'Harsh AI mentor', detail: 'Ask JEE questions with a study assistant that can use a summary of tracker data.', note: 'Gemini API setup is required; the source says a summary is sent to Google when asking.' },
+          { title: 'Myno AI mentor', detail: 'Ask JEE questions with a study assistant that can use a summary of tracker data.', note: 'Gemini API setup is required; the source says a summary is sent to Google when asking.' },
         ],
       },
     ],
     integrations: [
       { title: 'Supabase', detail: 'The current source includes email account flows and account-backed state syncing.' },
       { title: 'Quizrr', detail: 'Syllabus QCT links open the related external Quizrr test page.' },
-      { title: 'Google Gemini', detail: 'AI Insights and Harsh AI use Gemini when an API key is configured.' },
+      { title: 'Google Gemini', detail: 'AI Insights and Myno AI use Gemini when an API key is configured.' },
     ],
     developmentNote:
       'The current repository is a single-page app in index.html, with its interface styles and JavaScript in that file. Its README describes an earlier local-only version; this case study follows the current source. The app itself still uses the title JEE 2027, while my profile says I am preparing for JEE 2028, so the preview keeps the app label as it appears in its source. The sign-in, sync, and AI service connections are present in code but have not been live-tested here.',
@@ -92,7 +92,7 @@ export const projects: Project[] = [
       'The source includes email sign-in and account creation through Supabase.',
       'Use the JEE views to record study sessions, syllabus progress, test results, practice, tasks, mistakes, and sleep.',
       'The app saves account state through Supabase and keeps a local recovery copy for unsynced changes.',
-      'Configure Gemini in the app to use AI Insights or ask Harsh AI questions.',
+      'Configure Gemini in the app to use AI Insights or ask Myno AI questions.',
     ],
     faq: [
       {
@@ -113,7 +113,7 @@ export const projects: Project[] = [
       },
       {
         question: 'Do the AI tools work without setup?',
-        answer: 'The source includes AI Insights and Harsh AI, which use Gemini. The app requires a Gemini API key for these features; the source says only a summary of tracker stats is sent to Google when asking a question.',
+        answer: 'The source includes AI Insights and Myno AI, which use Gemini. The app requires a Gemini API key for these features; the source says only a summary of tracker stats is sent to Google when asking a question.',
       },
       {
         question: 'Can I back up my data?',

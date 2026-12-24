@@ -15,7 +15,7 @@ declare global {
 
 const q = <T extends HTMLElement = HTMLElement>(sel: string) => gsap.utils.toArray<T>(sel)
 
-// Owns scroll-driven and entry-driven text/element choreography across pages.
+// Owns crisp, restrained entrance and scroll-driven choreography across pages.
 export function Choreography() {
   const pathname = usePathname()
 
@@ -46,7 +46,7 @@ export function Choreography() {
       ? undefined
       : window.setTimeout(() => {
           if (!window.__saReady) revealHeroWithoutMotion()
-        }, 4000)
+        }, 3200)
 
     const heroTl = gsap.timeline({ paused: true })
     const onReady = () => {
@@ -64,7 +64,7 @@ export function Choreography() {
             return (
               style.visibility === 'hidden' ||
               Number(style.opacity) < 0.99 ||
-              visibleHeight < rect.height * 0.8
+              visibleHeight < rect.height * 0.75
             )
           })
           const hiddenCopy = [...document.querySelectorAll<HTMLElement>('[data-in]')].some((el) => {
@@ -72,20 +72,27 @@ export function Choreography() {
             return style.visibility === 'hidden' || Number(style.opacity) < 0.99
           })
           if (hidden || hiddenCopy) revealHeroWithoutMotion()
-        }, Math.min(4000, Math.ceil((heroTl.duration() + 1) * 1000)))
+        }, Math.min(3500, Math.ceil((heroTl.duration() + 0.9) * 1000)))
       } catch {
         revealHeroWithoutMotion()
       }
     }
 
     const ctx = gsap.context(() => {
-      // Hero entrance, synchronized with preloader exit.
+      // Hero entrance synchronized with preloader exit.
       const heroChars = q('[data-hero] .c')
       if (heroChars.length) {
         heroTl.fromTo(
           heroChars,
-          { yPercent: 112, y: 0, autoAlpha: 0 },
-          { yPercent: 0, y: 0, autoAlpha: 1, duration: 1.05, ease: 'expo.out', stagger: 0.024 },
+          { yPercent: 105, y: 0, autoAlpha: 0 },
+          {
+            yPercent: 0,
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.78,
+            ease: 'expo.out',
+            stagger: 0.045,
+          },
           0,
         )
       }
@@ -93,48 +100,53 @@ export function Choreography() {
       if (heroIn.length) {
         heroTl.fromTo(
           heroIn,
-          { autoAlpha: 0, y: 14 },
-          { autoAlpha: 1, y: 0, duration: 0.68, ease: 'power3.out', stagger: 0.08 },
-          0.22,
+          { autoAlpha: 0, y: 12 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.56,
+            ease: 'power3.out',
+            stagger: 0.06,
+          },
+          0.12,
         )
       }
 
       if (window.__saReady) onReady()
       else window.addEventListener('sa:ready', onReady, { once: true })
 
-      // Small monospaced section labels appear just before headings.
+      // Section labels
       q('[data-label]').forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 8, letterSpacing: '0.24em' },
+          { opacity: 0, y: 6 },
           {
             opacity: 1,
             y: 0,
-            letterSpacing: '0.18em',
-            duration: 0.75,
-            ease: 'power3.out',
-            clearProps: 'transform,letterSpacing',
-            scrollTrigger: { trigger: el, start: 'top 90%', once: true, fastScrollEnd: true },
+            duration: 0.52,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 92%', once: true, fastScrollEnd: true },
           },
         )
       })
 
-      // Split-text reveals on scroll (character or word masked upward entrance).
+      // Split-text reveals on scroll
       q('[data-split]:not([data-hero])').forEach((el) => {
         const chars = el.querySelectorAll('.c')
         if (!chars.length) return
         gsap.fromTo(
           chars,
-          { yPercent: 112, y: 0 },
+          { yPercent: 105, y: 0 },
           {
             yPercent: 0,
-            duration: 0.9,
+            y: 0,
+            duration: 0.72,
             ease: 'expo.out',
             delay: Number(el.dataset.delay) || 0,
-            stagger: Number(el.dataset.stagger) || (chars.length > 36 ? 0.014 : 0.024),
+            stagger: Number(el.dataset.stagger) || (chars.length > 24 ? 0.015 : 0.032),
             scrollTrigger: {
               trigger: el,
-              start: 'top 88%',
+              start: 'top 92%',
               once: true,
               invalidateOnRefresh: true,
               fastScrollEnd: true,
@@ -143,41 +155,38 @@ export function Choreography() {
         )
       })
 
-      // Refined opacity + subtle blur statement reveals.
+      // Clean opacity + slight vertical reveal (no GPU-heavy blur filter)
       q('[data-blur-in]').forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, filter: 'blur(5px)', y: 12 },
+          { opacity: 0, y: 10 },
           {
             opacity: 1,
-            filter: 'blur(0px)',
             y: 0,
-            duration: 0.7,
-            ease: 'power3.out',
+            duration: 0.58,
+            ease: 'power2.out',
             delay: Number(el.dataset.delay) || 0,
-            clearProps: 'filter,transform',
-            scrollTrigger: { trigger: el, start: 'top 95%', once: true, invalidateOnRefresh: true, fastScrollEnd: true },
+            scrollTrigger: { trigger: el, start: 'top 94%', once: true, invalidateOnRefresh: true, fastScrollEnd: true },
           },
         )
       })
 
-      // Sequential group reveals (timeline, technical rows, games, contact cards).
+      // Sequential group reveals
       q('[data-reveal-stagger]').forEach((group) => {
         const items = group.querySelectorAll<HTMLElement>('[data-reveal-item]')
         if (!items.length) return
         gsap.fromTo(
           items,
-          { autoAlpha: 0, y: 16 },
+          { autoAlpha: 0, y: 12 },
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.72,
-            ease: 'power3.out',
-            stagger: 0.075,
-            clearProps: 'transform',
+            duration: 0.56,
+            ease: 'power2.out',
+            stagger: 0.055,
             scrollTrigger: {
               trigger: group,
-              start: 'top 88%',
+              start: 'top 92%',
               once: true,
               invalidateOnRefresh: true,
               fastScrollEnd: true,
@@ -189,15 +198,14 @@ export function Choreography() {
       q('[data-fade]').forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 24 },
+          { opacity: 0, y: 14 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.85,
-            ease: 'power3.out',
+            duration: 0.62,
+            ease: 'power2.out',
             delay: Number(el.dataset.delay) || 0,
-            clearProps: 'transform',
-            scrollTrigger: { trigger: el, start: 'top 90%', once: true, invalidateOnRefresh: true, fastScrollEnd: true },
+            scrollTrigger: { trigger: el, start: 'top 92%', once: true, invalidateOnRefresh: true, fastScrollEnd: true },
           },
         )
       })
@@ -205,84 +213,40 @@ export function Choreography() {
       q('[data-line]').forEach((el) => {
         gsap.to(el, {
           scaleX: 1,
-          duration: 1.05,
+          duration: 0.78,
           ease: 'expo.out',
           scrollTrigger: { trigger: el, start: 'top 94%', once: true },
         })
       })
 
-      // Masked panels: clip reveals while inner canvas settles cleanly.
+      // Subtle masked panel reveals
       q('[data-mask]').forEach((el) => {
         gsap.to(el, {
           clipPath: 'inset(0% 0 0 0)',
-          duration: 1.15,
+          duration: 0.85,
           ease: 'expo.inOut',
-          scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
         })
-        const inner = el.querySelector<HTMLElement>('[data-mask-inner]')
-        if (inner) {
-          gsap.fromTo(
-            inner,
-            { scale: 1.12 },
-            {
-              scale: 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: el,
-                start: 'top bottom',
-                end: 'center center',
-                scrub: 0.35,
-                invalidateOnRefresh: true,
-              },
-            },
-          )
-        }
       })
 
-      // Layered parallax
-      q('[data-parallax]').forEach((el) => {
-        const s = Number(el.dataset.parallax) || 0.14
-        const travel = window.matchMedia('(min-width: 768px)').matches ? 52 : 18
-        gsap.fromTo(
-          el,
-          { y: () => s * travel },
-          {
-            y: () => -s * travel,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.35,
-              invalidateOnRefresh: true,
-            },
-          },
-        )
-      })
-
-      // Hero subtle exit parallax
-      const hero = document.getElementById('top')
+      // Gentle hero scroll exit (very subtle, no heavy hijacking)
+      const hero = document.getElementById('index')
       if (hero) {
         gsap.to('[data-hero-exit]', {
-          yPercent: -14,
-          opacity: 0.2,
-          ease: 'none',
-          scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
-        })
-        gsap.to('[data-hero-bg]', {
-          yPercent: 10,
+          yPercent: -6,
+          opacity: 0.35,
           ease: 'none',
           scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
         })
       }
 
-      // Scroll progress hairline
+      // Top hairline scroll progress bar
       const bar = document.querySelector<HTMLElement>('[data-progress]')
       if (bar) {
         gsap.to(bar, {
           scaleX: 1,
           ease: 'none',
-          scrollTrigger: { start: 0, end: 'max', scrub: 0.25 },
+          scrollTrigger: { start: 0, end: 'max', scrub: 0.2 },
         })
       }
     })
@@ -307,7 +271,7 @@ export function Choreography() {
     <div
       data-progress
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[95] h-px origin-left bg-gradient-to-r from-dim via-text to-silver"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[95] h-px origin-left bg-text"
       style={{ transform: 'scaleX(0)' }}
     />
   )
