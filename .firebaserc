@@ -1,5 +1,21 @@
 {
   "projects": {
     "default": "shriharsh-portflio"
-  }
+  },
+  "targets": {
+    "shriharsh-portflio": {
+      "hosting": {
+        "shriharsh": [
+          "shriharsh"
+        ],
+        "harshie": [
+          "harshie"
+        ],
+        "original": [
+          "shriharsh-portflio"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

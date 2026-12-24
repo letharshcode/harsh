@@ -1,4 +1,4 @@
-# This file deploys your Next.js static site to Firebase Hosting
+# Deploy portfolio to all Firebase Hosting sites
 
 name: Deploy to Firebase Hosting on merge
 
@@ -26,9 +26,26 @@ jobs:
       - name: Install dependencies and build
         run: pnpm install --frozen-lockfile && pnpm run build
 
-      - uses: FirebaseExtended/action-hosting-deploy@v0
+      - name: Deploy to shriharsh.web.app
+        uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SHRIHARSH_PORTFLIO }}
-          channelId: live
           projectId: shriharsh-portflio
+          channelId: live
+          target: shriharsh
+
+      - name: Deploy to harshie.web.app
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SHRIHARSH_PORTFLIO }}
+          projectId: shriharsh-portflio
+          channelId: live
+          target: harshie
+
+      - name: Deploy to original Firebase URL
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SHRIHARSH_PORTFLIO }}
+          projectId: shriharsh-portflio
+          channelId: live
+          target: original
